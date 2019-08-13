@@ -1,5 +1,11 @@
 # Collaborative platform
 
+## Elasticsearch initialization
+To create indexes in ES you need to run in venv:
+```
+python collaborative-platform/src/collaborative_platform/apps/index_and_search/initialize.py
+```
+
 ## Periodical tasks
 To start executing periodic tasks, you need to run Celery Beat:
 1. In console go to `collaborative-platform/src/collaborative_platform/` directory
