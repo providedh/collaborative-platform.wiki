@@ -1,10 +1,26 @@
 # Collaborative platform
 
-## Elasticsearch initialization
-To create indexes in ES you need to run in venv:
-```
-python collaborative-platform/src/collaborative_platform/apps/index_and_search/initialize.py
-```
+## Elasticsearch
+### Installation
+#### Ubuntu 18.04
+Install and run Elasticsearch according to this article:
+https://linuxize.com/post/how-to-install-elasticsearch-on-ubuntu-18-04/
+
+### Initialization
+
+* If you use Virtualenv, activate it:
+    ```
+    $ source path/to/virtualenv/bin/activate
+    ```
+
+* Run Django shell:
+    ```
+    $ cd path/to/project/collaborative-platform/src/collaborative_platform/
+    $ python manage.py shell
+    ```
+
+* Copy whole content from `.../apps/index_and_search/initialize.py`, paste it in Django shell and `Enter`.
+
 
 ## Periodical tasks
 To start executing periodic tasks, you need to run Celery Beat:
@@ -13,6 +29,7 @@ To start executing periodic tasks, you need to run Celery Beat:
     ```
     celery -A collaborative_platform worker -B -l DEBUG -E
     ```
+
 
 ## Testing
 All tests should be in `collaborative-platform/tests/` directory, under path according to path of testing module, eg. tests for: 
