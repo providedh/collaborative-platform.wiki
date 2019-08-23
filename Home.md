@@ -49,7 +49,7 @@ It's necessary only for test login to Collaborative Platform by Facebook on loca
     $ python manage.py runserver_plus --cert-file /tmp/cert
     ```
 
-* Now you can visit Collaborative Platform on https://localhost:8005/
+* Now you can visit Collaborative Platform on https://localhost:8000/
 
 ## Periodical tasks
 To start executing periodic tasks, you need to run Celery Beat:
