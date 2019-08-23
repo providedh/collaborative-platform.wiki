@@ -1,7 +1,9 @@
 # Collaborative platform
 
 ## Elasticsearch
+
 ### Installation
+
 #### Ubuntu 18.04
 Install and run Elasticsearch according to this article:
 https://linuxize.com/post/how-to-install-elasticsearch-on-ubuntu-18-04/
@@ -21,6 +23,33 @@ https://linuxize.com/post/how-to-install-elasticsearch-on-ubuntu-18-04/
 
 * Copy whole content from `.../apps/index_and_search/initialize.py`, paste it in Django shell and `Enter`.
 
+## SSL on localhost
+It's necessary only for test login to Collaborative Platform by Facebook on local machine. If you don't use this function (login by Google or ORCID will work), you can skip this point.
+
+* If you use Virtualenv, activate it:
+    ```
+    $ source path/to/virtualenv/bin/activate
+    ```
+
+* Install necessary packages:
+    ```
+    $ pip install django-extensions Werkzeug pyOpenSSL service_identity
+    ```
+
+* Add `django_extensions` to `INSTALLED_APPS` in `settings.py`:
+    ```
+    INSTALLED_APPS = [
+        ...
+        'django_extensions',
+    ]
+    ```
+
+* Instead default `runserver` command, start server with command:
+    ```
+    $ python manage.py runserver_plus --cert-file /tmp/cert
+    ```
+
+* Now you can visit Collaborative Platform on https://localhost:8005/
 
 ## Periodical tasks
 To start executing periodic tasks, you need to run Celery Beat:
