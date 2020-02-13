@@ -88,9 +88,9 @@ pytest
 
 ### Pytest marks
 Assumed three marks, to help run certain set tests:
-- unit_tests
-- integration_tests
-- functional_tests
+- `unit_tests`
+- `integration_tests`
+- `functional_tests`
 
 To run tests marked with specific mark, e.g. `unit_tests` run:
 ```
