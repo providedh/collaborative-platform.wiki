@@ -61,24 +61,38 @@ To start executing periodic tasks, you need to run Celery Beat:
 
 
 ## Testing
-All tests should be in `collaborative-platform/tests/` directory, under path according to path of testing module, eg. tests for: 
+### Directories
+All tests for each app should be in `tests/` directory, inside main folder of the app, e.g. tests for:
 ```
-collaborative-platform/src/collaborative_platform/apps/close_reading/annotator.py
+close_reading
 ```
-should be in:
+app should be in:
 ```
-collaborative-platform/tests/collaborative_platform/apps/close_reading/test_annotator.py
+.../collaborative-platform/apps/close_reading/tests/
 ```
+directory. Each category of tests should be in proper subdirectory, e.g. unit tests should be in 
+```
+.../close_reading/tests/unit_tests/`
+```
+subdirectory.
 
+### Testing framework
 All tests should be written with `pytest` framework.
 
-To correctly import something from `src/` directory to file with test, you need to install this module locally:
-1. In console go to `collaborative-platform/` (repository main directory)
-2. Run in console:
-    ```
-    pip install -e .
-    ```
-Then you can import something by:
+### Running tests
+
+To run all tests, go to `collaborative-platform/src/collaborative_platform/` directory and run:
 ```
-from collaborative_platform.apps.close_reading.annotator import something
+pytest
+```
+
+### Pytest marks
+Assumed three marks, to help run certain set tests:
+- unit_tests
+- integration_tests
+- functional_tests
+
+To run tests marked with specific mark, e.g. `unit_tests` run:
+```
+pytest -m unit_tests
 ```
